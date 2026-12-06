@@ -1,0 +1,29 @@
+# Python & Node caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+node_modules/
+
+# Credentials & local secrets (NEVER commit)
+.env
+.env.*
+.kalopilot/
+.chocode/
+*.pem
+*.key
+
+# Local archives & downloaded media / research outputs
+*.zip
+*.mp4
+*.mov
+*.mkv
+downloads/
+daumegym31_10_videos/
+daumegym31_20_products/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db

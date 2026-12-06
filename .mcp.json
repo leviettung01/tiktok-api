@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "kalodata": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./kalodata_api/mcp_server.mjs"
+      ]
+    },
+    "chocode": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "./chocode_api/mcp_server.mjs"
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "kalopilot": {
+      "commit": "ea60e237dbfb98b704498d1e87803c9b2ba3eb8a",
+      "computedHash": "f72f0f79862e6ec9f0332ae8e390501a7a5fe54dcaa688bf1eb8ed0829b44cbb",
+      "skillPath": "SKILL.md",
+      "source": "sailtonight/kalopilot-skill",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
