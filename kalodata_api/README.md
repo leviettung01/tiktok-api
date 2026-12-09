@@ -62,3 +62,17 @@ MCP Server tại `./kalodata_api/mcp_server.mjs` cung cấp 4 công cụ:
 - `kalodata_submit`: Gửi câu hỏi bất đồng bộ và nhận ngay `task_id`.
 - `kalodata_get_result`: Lấy hoặc chờ kết quả từ `task_id`.
 - `kalodata_token_status`: Kiểm tra hoặc cập nhật mã token trong `~/.kalopilot/token`.
+
+---
+
+## 4. Cách lấy Token & Mẹo tiết kiệm điểm trên gói Dùng thử (Trial)
+
+1. **Cách lấy mã Bearer Token (64 ký tự hex)**:
+   - Đăng nhập `https://www.kalodata.com`, mở cửa sổ **Kalopilot** (`?pilot_window_open=open`) -> bấm **Cài đặt Agent Skill** ở góc dưới bên trái -> sao chép chuỗi mã hex 64 ký tự.
+   - Mã này là **Opaque Account Token** lưu phía máy chủ Kalodata (tắt tab Ẩn danh hoặc đóng trình duyệt vẫn hoạt động bình thường cho đến khi hết điểm `✨` hoặc hết 7 ngày Trial).
+2. **Đổi Token nhanh khi chuyển sang tài khoản mới**:
+   - Qua dòng lệnh: `node setup.mjs --kalodata-token "<MÃ_64_KÝ_TỰ_MỚI>" -y`
+   - Qua MCP trong chat AI: gọi `kalodata_token_status(new_token="<MÃ_64_KÝ_TỰ_MỚI>")`.
+3. **Quy tắc `trial_mode=True` (bật mặc định trong MCP)**:
+   - Trên gói Trial, nếu KaloPilot gọi công cụ nội bộ với `> 1 category_id` hoặc `page_size > 10`, server Kalodata sẽ trả lỗi `MEMBERSHIP_REQUIRED`.
+   - Khi bật `trial_mode=True`, thư viện tự động gắn chỉ thị giới hạn an toàn (`1 category_id`, `limit <= 10`) ngay từ lượt đầu và tự động retry trên cùng `task_id` nếu chạm giới hạn, giúp không lãng phí điểm `✨`.

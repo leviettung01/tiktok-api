@@ -21,8 +21,13 @@ node_modules/
 *.mov
 *.mkv
 downloads/
-daumegym31_10_videos/
-daumegym31_20_products/
+daumegym31_*/
+download_daumegym31_*.py
+
+# Local machine-only Telegram Hub & machine rules (keep repo clean & portable)
+tele_hub/
+GEMINI.md
+.agents/rules/
 
 # OS / Editor files
 .DS_Store

@@ -19,6 +19,8 @@ import { saveApiKey, DEFAULT_KEY_FILE } from './chocode_api/chocode_client.mjs';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const KALODATA_MCP = path.join(__dirname, 'kalodata_api', 'mcp_server.mjs');
 const CHOCODE_MCP = path.join(__dirname, 'chocode_api', 'mcp_server.mjs');
+const SKILL_NAME = 'research-san-pham-tiktok-api';
+const LOCAL_SKILL_DIR = path.join(__dirname, '.agents', 'skills', SKILL_NAME);
 
 function parseArgs(argv) {
   const out = {
@@ -121,7 +123,17 @@ async function main() {
     console.log(`[OK] Đã đồng bộ MCP vào: ${agyLegacyMcp}`);
   }
 
-  console.log('\nHoàn tất! Mở thư mục repo này trong Antigravity / Claude Code / Cursor là có thể dùng ngay cả MCP và Skill `research-san-pham-tiktok-api`.');
+  // Install Global Skill so it works across ALL workspaces on the new machine
+  if (fs.existsSync(LOCAL_SKILL_DIR)) {
+    const globalSkillTarget = path.join(home, '.gemini', 'config', 'skills', SKILL_NAME);
+    fs.mkdirSync(path.dirname(globalSkillTarget), { recursive: true });
+    fs.cpSync(LOCAL_SKILL_DIR, globalSkillTarget, { recursive: true, force: true });
+    console.log(`[OK] Đã cài đặt Global Skill (${SKILL_NAME}) vào: ${globalSkillTarget}`);
+  }
+
+  console.log(
+    '\nHoàn tất! Mở bất kỳ thư mục nào trong Antigravity (hoặc mở repo này trong Claude Code / Cursor) là có thể dùng ngay cả 2 MCP (`kalodata`, `chocode`) và Skill `research-san-pham-tiktok-api`.'
+  );
 }
 
 main().catch((err) => {
